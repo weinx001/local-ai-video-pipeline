@@ -1,5 +1,9 @@
 # ROCm and MI300X Validation Plan
 
+> **Status (2026-12-05): NOT YET EXECUTED — deferred until new GPU budget
+> is available.** The MI300X instance was destroyed on 2026-12-01 before
+> any of this plan ran. Nothing below has results yet.
+
 ## Objective
 
 Evaluate whether the same ComfyUI-based image and video workflow can run reproducibly on a single AMD Instinct MI300X, and produce a reusable report covering setup, compatibility, performance, quality, and failure modes.

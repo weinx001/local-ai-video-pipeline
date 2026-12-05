@@ -274,17 +274,18 @@ def load_shots(path: Path) -> list[dict]:
     return shots
 
 
-def validate_shot(shot: dict, input_dir: Path) -> None:
+def validate_shot(shot: dict, input_dir: Path, check_files: bool = True) -> None:
     required = ("name", "image", "prompt", "tier")
     missing = [key for key in required if not shot.get(key)]
     if missing:
         raise ValueError(f"shot missing required keys: {missing}")
-    if not (input_dir / shot["image"]).is_file():
-        raise FileNotFoundError(input_dir / shot["image"])
-    if shot.get("end_image") and not (input_dir / shot["end_image"]).is_file():
-        raise FileNotFoundError(input_dir / shot["end_image"])
-    if shot.get("middle_image") and not (input_dir / shot["middle_image"]).is_file():
-        raise FileNotFoundError(input_dir / shot["middle_image"])
+    if check_files:
+        if not (input_dir / shot["image"]).is_file():
+            raise FileNotFoundError(input_dir / shot["image"])
+        if shot.get("end_image") and not (input_dir / shot["end_image"]).is_file():
+            raise FileNotFoundError(input_dir / shot["end_image"])
+        if shot.get("middle_image") and not (input_dir / shot["middle_image"]).is_file():
+            raise FileNotFoundError(input_dir / shot["middle_image"])
     width, height = shot.get("width", 512), shot.get("height", 768)
     dimensions_are_valid = all(
         isinstance(value, int)
@@ -342,7 +343,9 @@ def main() -> int:
 
     args.runs_dir.mkdir(parents=True, exist_ok=True)
     for shot in shots:
-        validate_shot(shot, args.input_dir)
+        # --dry-run validates the profile and prints the graph without
+        # needing the start frame, a ComfyUI server, or any model files.
+        validate_shot(shot, args.input_dir, check_files=not args.dry_run)
         graph = build_graph(shot)
         if args.dry_run:
             print(json.dumps(shot, ensure_ascii=False, indent=2))
