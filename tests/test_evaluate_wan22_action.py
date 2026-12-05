@@ -6,6 +6,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -15,6 +17,9 @@ from evaluate_wan22_action import evaluate_video  # noqa: E402
 
 LOCAL_FFMPEG = Path.home() / "workspace" / "ffmpeg-full" / "ffmpeg"
 FFMPEG = os.environ.get("FFMPEG_BIN") or shutil.which("ffmpeg") or str(LOCAL_FFMPEG)
+
+if not (shutil.which("ffmpeg") or os.environ.get("FFMPEG_BIN") or LOCAL_FFMPEG.is_file()):
+    pytest.skip("ffmpeg not available", allow_module_level=True)
 
 
 def make_motion_video(path: Path, x_expression: str) -> None:
