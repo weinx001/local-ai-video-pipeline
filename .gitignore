@@ -13,6 +13,8 @@ __pycache__/
 *.ckpt
 *.pt
 *.pth
+# Generated placeholder start frame (regenerate with scripts/make_example_start.py)
+examples/example_start.png
 
 # Local run state and logs
 output/
@@ -22,3 +24,9 @@ work/jobs/
 *.log
 *.pid
 *.exit
+
+# Credentials and secrets — never commit these
+.env*
+*.pem
+*.key
+credentials*.json
